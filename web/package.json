@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "pendo build create --manifest=.pendo-build/dev-manifest.json --output=src/pendo-build.js && vite",
+    "build": "pendo build create --manifest=.pendo-build/manifest.json --output=src/pendo-build.js && tsc -b && vite build && npm run pendo:register",
+    "pendo:register": "pendo build register --manifest=.pendo-build/manifest.json --apiKey=73cc208a-7bb6-4255-ab46-a5d038b0016a --env=io --endpoint=https://data.pendo-dev.pendo-dev.com",
     "preview": "vite preview",
     "test": "playwright test",
     "test:headed": "playwright test --headed"
@@ -15,6 +16,7 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@pendo/web-sdk": "https://registry.npmjs.org/@pendo/web-sdk/-/web-sdk-2.355.1.tgz",
     "@playwright/test": "^1.49.1",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
